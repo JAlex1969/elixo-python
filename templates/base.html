@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Lixo Zero Lisboa{% endblock %}</title>
+    <meta name="description" content="Guia inteligente para reciclagem de equipamentos elétricos e eletrónicos em Lisboa">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">♻️</span>
+                <span class="logo-text">E-Lixo Zero Lisboa</span>
+            </a>
+            
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="/" class="nav-link">Início</a>
+                <a href="/mapa" class="nav-link">Mapa</a>
+                <a href="/educacao" class="nav-link">Educação</a>
+                <a href="/classificacao" class="nav-link">Classificação</a>
+                <a href="/contato" class="nav-link">Contato</a>
+                <a href="/auth" class="nav-link nav-link-auth" id="authLink">Entrar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E-Lixo Zero Lisboa</h3>
+                    <p>Promovendo a reciclagem sustentável de equipamentos eletrónicos em Lisboa.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="/mapa">Mapa de Pontos</a></li>
+                        <li><a href="/educacao">Educação</a></li>
+                        <li><a href="/contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="https://informacoeseservicos.lisboa.pt" target="_blank">CML</a></li>
+                        <li><a href="https://www.valorsul.pt" target="_blank">Valorsul</a></li>
+                        <li><a href="https://ondereciclar.pt" target="_blank">Onde Reciclar</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 E-Lixo Zero Lisboa. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

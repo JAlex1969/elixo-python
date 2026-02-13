@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Contato - E-Lixo Zero Lisboa{% endblock %}
+
+{% block content %}
+<style>
+    .contact-page {
+        padding: 3rem 1rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .contact-form-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .contact-info {
+        background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .contact-info h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .contact-details h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .contact-details p {
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    .contact-details a {
+        color: white;
+        text-decoration: underline;
+    }
+
+    @media (min-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+
+<div class="contact-page">
+    <div class="page-header">
+        <h1>📧 Entre em Contato</h1>
+        <p>Tem dúvidas ou sugestões? Estamos aqui para ajudar!</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-form-container">
+            <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Envie uma Mensagem</h2>
+
+            <div id="contactAlert"></div>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label class="form-label" for="contactName">Nome</label>
+                    <input type="text" id="contactName" class="form-input" placeholder="Seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contactEmail">Email</label>
+                    <input type="email" id="contactEmail" class="form-input" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contactMessage">Mensagem</label>
+                    <textarea id="contactMessage" class="form-textarea" placeholder="Escreva a sua mensagem..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-green btn-full">Enviar Mensagem</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <h3>Informações de Contato</h3>
+
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-details">
+                    <h4>Localização</h4>
+                    <p>Lisboa, Portugal</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-details">
+                    <h4>Telefone</h4>
+                    <p>808 20 32 32 (CML)</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🌐</div>
+                <div class="contact-details">
+                    <h4>Recursos Úteis</h4>
+                    <p>
+                        <a href="https://informacoeseservicos.lisboa.pt" target="_blank">Câmara Municipal de
+                            Lisboa</a><br>
+                        <a href="https://www.valorsul.pt" target="_blank">Valorsul</a><br>
+                        <a href="https://ondereciclar.pt" target="_blank">Onde Reciclar</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">⏰</div>
+                <div class="contact-details">
+                    <h4>Horário de Atendimento</h4>
+                    <p>Segunda a Sexta: 9h - 18h<br>Sábado: 9h - 13h</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const message = document.getElementById('contactMessage').value;
+        const alertDiv = document.getElementById('contactAlert');
+
+        const result = await apiRequest('/api/contact', {
+            method: 'POST',
+            body: JSON.stringify({ name, email, message })
+        });
+
+        if (result.ok) {
+            alertDiv.innerHTML = '<div class="alert alert-success">Mensagem enviada com sucesso! Entraremos em contato em breve.</div>';
+            this.reset();
+        } else {
+            alertDiv.innerHTML = `<div class="alert alert-error">${result.data.message}</div>`;
+        }
+    });
+</script>
+{% endblock %}

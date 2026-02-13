@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Educação - E-Lixo Zero Lisboa{% endblock %}
+
+{% block content %}
+<style>
+    .education-page {
+        padding: 3rem 1rem;
+        max-width: 1024px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+    }
+
+    .page-header p {
+        font-size: 1.125rem;
+        color: var(--gray-600);
+        max-width: 42rem;
+        margin: 0 auto;
+    }
+
+    .content-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 2rem;
+    }
+
+    .content-section h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .content-section h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--gray-800);
+        margin: 1.5rem 0 0.75rem;
+    }
+
+    .content-section p {
+        color: var(--gray-700);
+        line-height: 1.8;
+        margin-bottom: 1rem;
+    }
+
+    .content-section ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .content-section ul li {
+        padding-left: 1.5rem;
+        margin-bottom: 0.75rem;
+        position: relative;
+        color: var(--gray-700);
+    }
+
+    .content-section ul li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--primary-green);
+        font-weight: 700;
+    }
+
+    .highlight-box {
+        background: #f0fdf4;
+        border-left: 4px solid var(--primary-green);
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .highlight-box p {
+        margin: 0;
+        color: var(--gray-800);
+        font-weight: 500;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .stat-card {
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--gray-50);
+        border-radius: 0.75rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: var(--gray-600);
+        font-size: 0.875rem;
+    }
+</style>
+
+<div class="education-page">
+    <div class="page-header">
+        <h1>📚 Educação Ambiental</h1>
+        <p>Aprenda sobre a importância da reciclagem de equipamentos eletrónicos e como pode contribuir para um futuro
+            mais sustentável.</p>
+    </div>
+
+    <div class="content-section">
+        <h2>🌍 O Problema do Lixo Eletrónico</h2>
+        <p>
+            O lixo eletrónico (REEE - Resíduos de Equipamentos Elétricos e Eletrónicos) é um dos fluxos de resíduos que
+            mais cresce no mundo.
+            Equipamentos como telemóveis, computadores, frigoríficos e televisões contêm materiais valiosos, mas também
+            substâncias perigosas.
+        </p>
+
+        <div class="highlight-box">
+            <p>💡 Sabia que um único telemóvel pode conter mais de 40 elementos da tabela periódica, incluindo ouro,
+                prata, cobre e metais raros?</p>
+        </div>
+
+        <h3>Impactos Ambientais</h3>
+        <ul>
+            <li>Contaminação de solos e águas por metais pesados (mercúrio, chumbo, cádmio)</li>
+            <li>Emissão de gases tóxicos quando queimados inadequadamente</li>
+            <li>Desperdício de recursos naturais valiosos e não renováveis</li>
+            <li>Contribuição para as alterações climáticas</li>
+        </ul>
+    </div>
+
+    <div class="content-section">
+        <h2>♻️ Benefícios da Reciclagem</h2>
+        <p>
+            Reciclar equipamentos eletrónicos traz múltiplos benefícios para o ambiente e para a economia:
+        </p>
+
+        <ul>
+            <li>Recuperação de materiais valiosos (ouro, prata, cobre, platina)</li>
+            <li>Redução da extração de recursos naturais</li>
+            <li>Diminuição da poluição ambiental</li>
+            <li>Criação de empregos na economia circular</li>
+            <li>Redução das emissões de gases com efeito de estufa</li>
+            <li>Proteção da saúde pública</li>
+        </ul>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">dos materiais podem ser recuperados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">63k</div>
+                <div class="stat-label">toneladas recolhidas em PT (2017)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">reciclável com tecnologia adequada</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>🔋 O Que Pode Reciclar?</h2>
+
+        <h3>Pequenos Equipamentos</h3>
+        <ul>
+            <li>Telemóveis, tablets e computadores portáteis</li>
+            <li>Brinquedos eletrónicos</li>
+            <li>Ferramentas elétricas pequenas</li>
+            <li>Aparelhos de iluminação e lâmpadas</li>
+            <li>Pilhas e baterias</li>
+        </ul>
+
+        <h3>Grandes Equipamentos</h3>
+        <ul>
+            <li>Frigoríficos e congeladores</li>
+            <li>Máquinas de lavar roupa e loiça</li>
+            <li>Fogões e fornos</li>
+            <li>Televisões e monitores</li>
+            <li>Ar condicionado</li>
+        </ul>
+
+        <div class="highlight-box">
+            <p>📍 Use o nosso <a href="/mapa" style="color: #15803d; font-weight: 700;">mapa interativo</a> para
+                encontrar o ponto de recolha mais próximo!</p>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>🎯 Como Pode Ajudar?</h2>
+        <ul>
+            <li>Nunca deite equipamentos eletrónicos no lixo comum</li>
+            <li>Utilize os pontos de recolha oficiais</li>
+            <li>Considere doar equipamentos funcionais a instituições de caridade</li>
+            <li>Prolongue a vida útil dos seus equipamentos com manutenção adequada</li>
+            <li>Opte por equipamentos com certificação ambiental</li>
+            <li>Eduque amigos e família sobre a importância da reciclagem</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

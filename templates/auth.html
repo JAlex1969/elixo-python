@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar / Registar - E-Lixo Zero Lisboa{% endblock %}
+
+{% block content %}
+<style>
+    .auth-container {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        background: var(--gray-50);
+    }
+
+    .auth-card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: var(--shadow-xl);
+        max-width: 28rem;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .auth-tabs {
+        display: flex;
+        border-bottom: 2px solid var(--gray-200);
+    }
+
+    .auth-tab {
+        flex: 1;
+        padding: 1rem;
+        text-align: center;
+        background: none;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--gray-600);
+        cursor: pointer;
+        transition: all 0.2s;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -2px;
+    }
+
+    .auth-tab.active {
+        color: var(--primary-green);
+        border-bottom-color: var(--primary-green);
+    }
+
+    .auth-content {
+        padding: 2rem;
+    }
+
+    .auth-form {
+        display: none;
+    }
+
+    .auth-form.active {
+        display: block;
+    }
+
+    .auth-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        color: var(--gray-900);
+    }
+
+    .btn-full {
+        width: 100%;
+    }
+
+    .divider {
+        text-align: center;
+        margin: 1.5rem 0;
+        color: var(--gray-500);
+        position: relative;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 40%;
+        height: 1px;
+        background: var(--gray-300);
+    }
+
+    .divider::before {
+        left: 0;
+    }
+
+    .divider::after {
+        right: 0;
+    }
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Entrar</button>
+            <button class="auth-tab" data-tab="register">Registar</button>
+        </div>
+
+        <div class="auth-content">
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <h2 class="auth-title">Bem-vindo de volta!</h2>
+
+                <div id="loginAlert"></div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Palavra-passe</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-green btn-full">Entrar</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <h2 class="auth-title">Criar conta</h2>
+
+                <div id="registerAlert"></div>
+
+                <div class="form-group">
+                    <label class="form-label" for="registerName">Nome</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="Seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="registerPassword">Palavra-passe</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-green btn-full">Registar</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Tab switching
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            const targetTab = this.dataset.tab;
+
+            // Update tabs
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+
+            // Update forms
+            document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+            document.getElementById(targetTab + 'Form').classList.add('active');
+        });
+    });
+
+    // Login form submission
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const alertDiv = document.getElementById('loginAlert');
+
+        const result = await apiRequest('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+        });
+
+        if (result.ok) {
+            // Store user in session storage
+            sessionStorage.setItem('user', JSON.stringify(result.data.user));
+
+            alertDiv.innerHTML = '<div class="alert alert-success">Login bem-sucedido! Redirecionando...</div>';
+
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1000);
+        } else {
+            alertDiv.innerHTML = `<div class="alert alert-error">${result.data.message}</div>`;
+        }
+    });
+
+    // Register form submission
+    document.getElementById('registerForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('registerName').value;
+        const email = document.getElementById('registerEmail').value;
+        const password = document.getElementById('registerPassword').value;
+        const alertDiv = document.getElementById('registerAlert');
+
+        const result = await apiRequest('/api/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({ name, email, password })
+        });
+
+        if (result.ok) {
+            alertDiv.innerHTML = '<div class="alert alert-success">' + result.data.message + '</div>';
+
+            // Clear form
+            this.reset();
+
+            // Switch to login tab after 2 seconds
+            setTimeout(() => {
+                document.querySelector('[data-tab="login"]').click();
+            }, 2000);
+        } else {
+            alertDiv.innerHTML = `<div class="alert alert-error">${result.data.message}</div>`;
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block title %}E-Lixo Zero Lisboa - Reciclagem Inteligente{% endblock %}
+
+{% block content %}
+<style>
+    .hero {
+        position: relative;
+        background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+        color: white;
+        padding: 6rem 1rem;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=1920&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.2;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 1280px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .hero h1 .highlight {
+        color: #86efac;
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+        margin-bottom: 2.5rem;
+        max-width: 48rem;
+        margin-left: auto;
+        margin-right: auto;
+        color: #d1fae5;
+        font-weight: 300;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .features {
+        padding: 5rem 1rem;
+        background: var(--gray-50);
+    }
+
+    .features-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .features-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--gray-900);
+    }
+
+    .features-header p {
+        color: var(--gray-600);
+        max-width: 42rem;
+        margin: 0 auto;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 0.75rem;
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+        transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-4px);
+    }
+
+    .feature-icon {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.75rem;
+        transition: all 0.3s;
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .icon-green {
+        background: #dcfce7;
+    }
+
+    .icon-blue {
+        background: #dbeafe;
+    }
+
+    .icon-orange {
+        background: #fed7aa;
+    }
+
+    .icon-purple {
+        background: #e9d5ff;
+    }
+
+    .feature-card h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        color: var(--gray-500);
+        font-size: 0.875rem;
+    }
+
+    .stats-section {
+        padding: 5rem 1rem;
+        background: white;
+    }
+
+    .stats-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        background: #f0fdf4;
+        border-radius: 1.5rem;
+        padding: 3rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .stats-content h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--gray-900);
+    }
+
+    .stats-list {
+        list-style: none;
+    }
+
+    .stats-list li {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        align-items: flex-start;
+    }
+
+    .stat-number {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: #bbf7d0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #15803d;
+        font-weight: 700;
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+    }
+
+    .stats-list p {
+        color: var(--gray-700);
+    }
+
+    .stats-link {
+        margin-top: 2rem;
+    }
+
+    .stats-link a {
+        color: #15803d;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .stats-link a:hover {
+        text-decoration: underline;
+    }
+
+    .stats-visual {
+        position: relative;
+        height: 300px;
+        background: linear-gradient(135deg, #22c55e 0%, #3b82f6 100%);
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+    }
+
+    .recycle-icon {
+        font-size: 7.5rem;
+        opacity: 0.9;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 0.9;
+        }
+
+        50% {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 2rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+
+        .stats-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>
+            Lisboa Mais Verde, <span class="highlight">Resíduo Zero</span>
+        </h1>
+        <p>
+            O seu guia inteligente para a reciclagem de equipamentos elétricos e eletrónicos em Lisboa.
+            Junte-se a nós para um futuro sustentável.
+        </p>
+        <div class="hero-buttons">
+            <a href="/mapa" class="btn btn-primary">Encontrar Ponto de Recolha</a>
+            <a href="/educacao" class="btn btn-secondary">Saber Mais</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <div class="features-header">
+            <h2>Como podemos ajudar?</h2>
+            <p>
+                Facilitamos o processo de descarte correto dos seus equipamentos antigos, conectando-o aos locais certos
+                e informando sobre a importância da reciclagem.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon icon-green">📍</div>
+                <h3>Mapa Interativo</h3>
+                <p>Localize rapidamente o ponto de recolha mais próximo de si em Lisboa.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-blue">🔋</div>
+                <h3>O Que Reciclar?</h3>
+                <p>Saiba quais os tipos de equipamentos que podem e devem ser reciclados.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-orange">📖</div>
+                <h3>Educação</h3>
+                <p>Entenda o impacto ambiental do lixo eletrónico e os benefícios da reciclagem.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-purple">🚚</div>
+                <h3>Recolha CML</h3>
+                <p>Informações sobre o serviço de recolha de monstros da Câmara Municipal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-container">
+            <div class="stats-content">
+                <h2>Sabia que...?</h2>
+                <ul class="stats-list">
+                    <li>
+                        <span class="stat-number">1</span>
+                        <p>Portugal recolheu cerca de 63 mil toneladas de REEE em 2017, mas ainda há muito a fazer para
+                            atingir as metas europeias.</p>
+                    </li>
+                    <li>
+                        <span class="stat-number">2</span>
+                        <p>O lixo eletrónico contém materiais tóxicos como mercúrio e chumbo, que podem contaminar solos
+                            e águas se descartados incorretamente.</p>
+                    </li>
+                    <li>
+                        <span class="stat-number">3</span>
+                        <p>Reciclar permite recuperar metais preciosos como ouro, prata e cobre, promovendo a economia
+                            circular.</p>
+                    </li>
+                </ul>
+                <div class="stats-link">
+                    <a href="/educacao">Ler mais estatísticas →</a>
+                </div>
+            </div>
+            <div class="stats-visual">
+                <div class="recycle-icon">♻️</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

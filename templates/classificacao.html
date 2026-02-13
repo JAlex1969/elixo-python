@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Classificação de Resíduos - E-Lixo Zero Lisboa{% endblock %}
+
+{% block content %}
+<style>
+    .classification-page {
+        padding: 3rem 1rem;
+        max-width: 1024px;
+        margin: 0 auto;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .category-card {
+        background: white;
+        border-radius: 1rem;
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .category-header {
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+        color: white;
+    }
+
+    .category-icon {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .category-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .category-body {
+        padding: 1.5rem;
+    }
+
+    .category-description {
+        color: var(--gray-600);
+        margin-bottom: 1rem;
+    }
+
+    .category-items {
+        list-style: none;
+        padding: 0;
+    }
+
+    .category-items li {
+        padding: 0.5rem 0;
+        color: var(--gray-700);
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .category-items li:last-child {
+        border-bottom: none;
+    }
+
+    .category-items li::before {
+        content: '•';
+        color: var(--primary-green);
+        font-weight: 700;
+        margin-right: 0.5rem;
+    }
+</style>
+
+<div class="classification-page">
+    <div class="page-header">
+        <h1>🗂️ Classificação de Resíduos</h1>
+        <p>Guia completo sobre os tipos de equipamentos que pode reciclar e onde os entregar.</p>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-card">
+            <div class="category-header">
+                <div class="category-icon">🏢</div>
+                <h3 class="category-title">Centros de Receção</h3>
+            </div>
+            <div class="category-body">
+                <p class="category-description">Locais oficiais da CML para entrega de diversos tipos de resíduos.</p>
+                <ul class="category-items">
+                    <li>Eletrodomésticos grandes</li>
+                    <li>Móveis e colchões</li>
+                    <li>Resíduos de construção</li>
+                    <li>Pneus e óleos usados</li>
+                    <li>Equipamentos eletrónicos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="category-header">
+                <div class="category-icon">♻️</div>
+                <h3 class="category-title">Ecocentro Valorsul</h3>
+            </div>
+            <div class="category-body">
+                <p class="category-description">Grandes instalações para diversos tipos de resíduos recicláveis.</p>
+                <ul class="category-items">
+                    <li>Papel e cartão</li>
+                    <li>Plástico e metal</li>
+                    <li>Vidro</li>
+                    <li>Resíduos orgânicos</li>
+                    <li>Equipamentos eletrónicos</li>
+                    <li>Pilhas e baterias</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="category-header">
+                <div class="category-icon">❤️</div>
+                <h3 class="category-title">Entrajuda</h3>
+            </div>
+            <div class="category-body">
+                <p class="category-description">Doação de equipamentos funcionais para fins sociais.</p>
+                <ul class="category-items">
+                    <li>Computadores funcionais</li>
+                    <li>Impressoras</li>
+                    <li>Monitores</li>
+                    <li>Telemóveis</li>
+                    <li>Tablets</li>
+                    <li>Acessórios informáticos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="category-header">
+                <div class="category-icon">🔋</div>
+                <h3 class="category-title">Ponto Eletrão</h3>
+            </div>
+            <div class="category-body">
+                <p class="category-description">Pequenos eletrodomésticos e pilhas em lojas e supermercados.</p>
+                <ul class="category-items">
+                    <li>Pilhas e baterias</li>
+                    <li>Telemóveis</li>
+                    <li>Carregadores</li>
+                    <li>Lâmpadas</li>
+                    <li>Pequenos aparelhos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="category-header">
+                <div class="category-icon">🚚</div>
+                <h3 class="category-title">Recolha CML</h3>
+            </div>
+            <div class="category-body">
+                <p class="category-description">Recolha ao domicílio de grandes eletrodomésticos pela Câmara Municipal.
+                </p>
+                <ul class="category-items">
+                    <li>Frigoríficos</li>
+                    <li>Máquinas de lavar</li>
+                    <li>Fogões</li>
+                    <li>Televisões grandes</li>
+                    <li>Ar condicionado</li>
+                </ul>
+                <div class="highlight-box"
+                    style="margin-top: 1rem; background: #fef3c7; border-left-color: #f59e0b; padding: 1rem; border-radius: 0.5rem;">
+                    <p style="margin: 0; font-size: 0.875rem;">📞 Contacto: 808 20 32 32</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="category-header">
+                <div class="category-icon">💡</div>
+                <h3 class="category-title">Lâmpadas</h3>
+            </div>
+            <div class="category-body">
+                <p class="category-description">Lâmpadas e equipamentos de iluminação requerem tratamento especial.</p>
+                <ul class="category-items">
+                    <li>Lâmpadas fluorescentes</li>
+                    <li>Lâmpadas LED</li>
+                    <li>Lâmpadas economizadoras</li>
+                    <li>Tubos fluorescentes</li>
+                </ul>
+                <div class="highlight-box"
+                    style="margin-top: 1rem; background: #fee2e2; border-left-color: #dc2626; padding: 1rem; border-radius: 0.5rem;">
+                    <p style="margin: 0; font-size: 0.875rem;">⚠️ Nunca deite no lixo comum!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section"
+        style="margin-top: 3rem; background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-sm);">
+        <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem;">📍 Encontre o Ponto Mais Próximo</h2>
+        <p style="color: var(--gray-700); margin-bottom: 1.5rem;">
+            Use o nosso mapa interativo para localizar o ponto de recolha mais conveniente para o tipo de resíduo que
+            pretende entregar.
+        </p>
+        <a href="/mapa" class="btn btn-green">Ver Mapa de Pontos</a>
+    </div>
+</div>
+{% endblock %}
